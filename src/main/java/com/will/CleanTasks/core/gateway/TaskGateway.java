@@ -1,4 +1,9 @@
 package com.will.CleanTasks.core.gateway;
 
-public class TaskGateway {
+import com.will.CleanTasks.core.entities.Task;
+
+public interface TaskGateway {
+
+    Task createTask(Task task);
+
 }

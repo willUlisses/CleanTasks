@@ -1,4 +1,25 @@
-package com.will.CleanTasks.core.gateway;
+package com.will.CleanTasks.infrastructure.gateway;
 
-public class TaskRepositoryGateway {
+import com.will.CleanTasks.core.entities.Task;
+import com.will.CleanTasks.core.gateway.TaskGateway;
+import com.will.CleanTasks.infrastructure.persistence.TaskRepository;
+import com.will.CleanTasks.infrastructure.mapper.TaskEntityMapper;
+import com.will.CleanTasks.infrastructure.persistence.TaskEntity;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Component;
+
+@Component
+@RequiredArgsConstructor
+public class TaskRepositoryGateway implements TaskGateway {
+
+    private final TaskRepository taskRepository;
+    private final TaskEntityMapper mapper;
+
+    @Override
+    public Task createTask(Task task) {
+        TaskEntity entity = taskRepository.save(mapper.toEntity(task));
+        return mapper.toDomain(entity);
+    }
+
+
 }
