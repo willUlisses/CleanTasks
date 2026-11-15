@@ -1,6 +1,6 @@
 package com.will.CleanTasks.core.usecases;
 
-import com.will.CleanTasks.core.commands.CreateTaskCommand;
+import com.will.CleanTasks.core.command.CreateTaskCommand;
 import com.will.CleanTasks.core.entities.Task;
 
 public interface CreateTaskCase {
