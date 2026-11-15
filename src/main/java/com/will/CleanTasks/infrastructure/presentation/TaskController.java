@@ -23,7 +23,7 @@ public class TaskController {
 
     @PostMapping()
     public ResponseEntity<TaskResponse> createTask(@RequestBody CreateTaskRequest req) {
-        Task newTask = createTask.execute(dtoMapper.toCommand(req, 1L));
+        Task newTask = createTask.execute(dtoMapper.toCommand(req));
 
         return new ResponseEntity<>(dtoMapper.toResponse(newTask), HttpStatus.CREATED);
     }

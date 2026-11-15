@@ -40,16 +40,10 @@ public class TaskEntity {
     @Column(nullable = false)
     private LocalDate createdAt;
 
-
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "user_id", nullable = false)
-    private UserEntity user;
-
-    public TaskEntity(String title, String description, boolean completed, LocalDate localDate, UserEntity user) {
+    public TaskEntity(String title, String description, boolean completed, LocalDate localDate) {
         this.title = title;
         this.description = description;
         this.isCompleted = completed;
         this.createdAt = localDate;
-        this.user = user;
     }
 }
