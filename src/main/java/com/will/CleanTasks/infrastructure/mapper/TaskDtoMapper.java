@@ -1,6 +1,6 @@
 package com.will.CleanTasks.infrastructure.mapper;
 
-import com.will.CleanTasks.core.commands.CreateTaskCommand;
+import com.will.CleanTasks.core.command.CreateTaskCommand;
 import com.will.CleanTasks.core.entities.Task;
 import com.will.CleanTasks.infrastructure.dtos.request.CreateTaskRequest;
 import com.will.CleanTasks.infrastructure.dtos.response.TaskResponse;
@@ -9,11 +9,10 @@ import org.springframework.stereotype.Component;
 @Component
 public class TaskDtoMapper {
 
-    public CreateTaskCommand toCommand(CreateTaskRequest request, Long userId) {
+    public CreateTaskCommand toCommand(CreateTaskRequest req) {
         return new CreateTaskCommand(
-                request.title(),
-                request.description(),
-                userId
+          req.title(),
+          req.description()
         );
     }
 
