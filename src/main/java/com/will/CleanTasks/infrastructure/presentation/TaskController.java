@@ -2,16 +2,20 @@ package com.will.CleanTasks.infrastructure.presentation;
 
 import com.will.CleanTasks.core.entities.Task;
 import com.will.CleanTasks.core.usecases.CreateTaskCase;
+import com.will.CleanTasks.core.usecases.FindAllTasksCase;
 import com.will.CleanTasks.infrastructure.dtos.request.CreateTaskRequest;
 import com.will.CleanTasks.infrastructure.dtos.response.TaskResponse;
-import com.will.CleanTasks.infrastructure.mapper.TaskDtoMapper;
+import com.will.CleanTasks.infrastructure.mapper.CreateTaskDtoMapper;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+
+import java.util.List;
 
 @RestController
 @RequestMapping("/tasks")
@@ -19,13 +23,23 @@ import org.springframework.web.bind.annotation.RestController;
 public class TaskController {
 
     private final CreateTaskCase createTask;
-    private final TaskDtoMapper dtoMapper;
+    private final FindAllTasksCase findAllTasksCase;
+    private final CreateTaskDtoMapper dtoMapper;
 
     @PostMapping()
     public ResponseEntity<TaskResponse> createTask(@RequestBody CreateTaskRequest req) {
         Task newTask = createTask.execute(dtoMapper.toCommand(req));
 
         return new ResponseEntity<>(dtoMapper.toResponse(newTask), HttpStatus.CREATED);
+    }
+
+    @GetMapping
+    public ResponseEntity<List<TaskResponse>> findAllTasks() {
+        List<Task> tasks = findAllTasksCase.execute();
+
+        return new ResponseEntity<>(
+                tasks.stream().map(dtoMapper::toResponse).toList(),
+                HttpStatus.OK);
     }
 
 }

@@ -7,7 +7,7 @@ import com.will.CleanTasks.infrastructure.dtos.response.TaskResponse;
 import org.springframework.stereotype.Component;
 
 @Component
-public class TaskDtoMapper {
+public class CreateTaskDtoMapper {
 
     public CreateTaskCommand toCommand(CreateTaskRequest req) {
         return new CreateTaskCommand(

@@ -1,0 +1,3 @@
+DROP TABLE tb_users CASCADE;
+
+ALTER TABLE tb_tasks DROP COLUMN user_id;

@@ -8,6 +8,8 @@ import com.will.CleanTasks.infrastructure.persistence.TaskEntity;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 
+import java.util.List;
+
 @Component
 @RequiredArgsConstructor
 public class TaskRepositoryGateway implements TaskGateway {
@@ -19,6 +21,12 @@ public class TaskRepositoryGateway implements TaskGateway {
     public Task createTask(Task task) {
         TaskEntity entity = taskRepository.save(mapper.toEntity(task));
         return mapper.toDomain(entity);
+    }
+
+    @Override
+    public List<Task> findAllTasks() {
+        List<TaskEntity> tasks = taskRepository.findAll();
+        return tasks.stream().map(mapper::toDomain).toList();
     }
 
 
