@@ -1,4 +1,4 @@
 package com.will.CleanTasks.core.usecases;
 
-public class DeleteTaskCaseImpl {
+public interface FindAllTasksCase {
 }
