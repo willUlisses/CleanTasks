@@ -10,4 +10,6 @@ public interface TaskGateway {
 
     List<Task> findAllTasks();
 
+    Task findTaskById(Long id);
+
 }

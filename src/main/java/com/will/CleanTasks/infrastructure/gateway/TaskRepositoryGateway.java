@@ -2,6 +2,7 @@ package com.will.CleanTasks.infrastructure.gateway;
 
 import com.will.CleanTasks.core.entities.Task;
 import com.will.CleanTasks.core.gateway.TaskGateway;
+import com.will.CleanTasks.infrastructure.exceptions.NotFoundException;
 import com.will.CleanTasks.infrastructure.persistence.TaskRepository;
 import com.will.CleanTasks.infrastructure.mapper.TaskEntityMapper;
 import com.will.CleanTasks.infrastructure.persistence.TaskEntity;
@@ -27,6 +28,14 @@ public class TaskRepositoryGateway implements TaskGateway {
     public List<Task> findAllTasks() {
         List<TaskEntity> tasks = taskRepository.findAll();
         return tasks.stream().map(mapper::toDomain).toList();
+    }
+
+    @Override
+    public Task findTaskById(Long id) {
+        TaskEntity entity = taskRepository.findById(id)
+                .orElseThrow(() -> new NotFoundException("Task not found."));
+
+        return mapper.toDomain(entity);
     }
 
 
