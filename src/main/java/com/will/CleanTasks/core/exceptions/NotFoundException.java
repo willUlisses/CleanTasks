@@ -1,4 +1,4 @@
-package com.will.CleanTasks.infrastructure.exceptions;
+package com.will.CleanTasks.core.exceptions;
 
 public class NotFoundException extends RuntimeException {
     public NotFoundException(String message) {
