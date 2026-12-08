@@ -3,6 +3,7 @@ package com.will.CleanTasks.core.gateway;
 import com.will.CleanTasks.core.entities.Task;
 
 import java.util.List;
+import java.util.Optional;
 
 public interface TaskGateway {
 
@@ -10,6 +11,6 @@ public interface TaskGateway {
 
     List<Task> findAllTasks();
 
-    Task findTaskById(Long id);
+    Optional<Task> findTaskById(Long id);
 
 }
