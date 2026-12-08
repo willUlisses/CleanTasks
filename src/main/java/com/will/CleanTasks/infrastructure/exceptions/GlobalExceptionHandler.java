@@ -1,5 +1,6 @@
 package com.will.CleanTasks.infrastructure.exceptions;
 
+import com.will.CleanTasks.core.exceptions.NotFoundException;
 import com.will.CleanTasks.infrastructure.dtos.response.ErrorResponse;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;

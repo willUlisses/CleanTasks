@@ -2,7 +2,7 @@ package com.will.CleanTasks.infrastructure.gateway;
 
 import com.will.CleanTasks.core.entities.Task;
 import com.will.CleanTasks.core.gateway.TaskGateway;
-import com.will.CleanTasks.infrastructure.exceptions.NotFoundException;
+import com.will.CleanTasks.core.exceptions.NotFoundException;
 import com.will.CleanTasks.infrastructure.persistence.TaskRepository;
 import com.will.CleanTasks.infrastructure.mapper.TaskEntityMapper;
 import com.will.CleanTasks.infrastructure.persistence.TaskEntity;
@@ -10,6 +10,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
+import java.util.Optional;
 
 @Component
 @RequiredArgsConstructor
@@ -31,11 +32,8 @@ public class TaskRepositoryGateway implements TaskGateway {
     }
 
     @Override
-    public Task findTaskById(Long id) {
-        TaskEntity entity = taskRepository.findById(id)
-                .orElseThrow(() -> new NotFoundException("Task not found."));
-
-        return mapper.toDomain(entity);
+    public Optional<Task> findTaskById(Long id) {
+        return taskRepository.findById(id).map(mapper::toDomain);
     }
 
 
