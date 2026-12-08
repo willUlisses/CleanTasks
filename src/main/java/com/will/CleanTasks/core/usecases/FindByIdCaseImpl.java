@@ -1,4 +1,18 @@
 package com.will.CleanTasks.core.usecases;
 
-public class FindByIdCaseImpl {
+import com.will.CleanTasks.core.entities.Task;
+import com.will.CleanTasks.core.gateway.TaskGateway;
+
+public class FindByIdCaseImpl implements FindByIdCase {
+
+    private final TaskGateway taskGateway;
+
+    public  FindByIdCaseImpl(TaskGateway taskGateway) {
+        this.taskGateway = taskGateway;
+    }
+
+    @Override
+    public Task execute(Long taskId) {
+        return taskGateway.findTaskById(taskId);
+    }
 }
