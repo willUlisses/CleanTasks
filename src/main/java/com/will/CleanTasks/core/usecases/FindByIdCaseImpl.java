@@ -2,6 +2,7 @@ package com.will.CleanTasks.core.usecases;
 
 import com.will.CleanTasks.core.entities.Task;
 import com.will.CleanTasks.core.gateway.TaskGateway;
+import com.will.CleanTasks.core.exceptions.NotFoundException;
 
 public class FindByIdCaseImpl implements FindByIdCase {
 
@@ -13,6 +14,7 @@ public class FindByIdCaseImpl implements FindByIdCase {
 
     @Override
     public Task execute(Long taskId) {
-        return taskGateway.findTaskById(taskId);
+        return taskGateway.findTaskById(taskId)
+                .orElseThrow(() -> new NotFoundException("Task not found with the current id"));
     }
 }
