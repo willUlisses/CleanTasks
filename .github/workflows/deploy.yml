@@ -1,0 +1,27 @@
+name: Build e Deploy na ec2
+
+on:
+    push:
+        branches: [main]
+    
+         
+jobs:
+    build:
+        runs-on: ubuntu-latest
+
+        steps:
+            - name: Checkout do projeto
+              uses: actions/checkout@v4
+              
+            - name: Configurar o java
+              uses: actions/setup-java@v4
+              with:
+                java-version: '21'
+                distribution: 'temurin'
+                cache: maven
+                cache-dependency-path: ./pom.xml
+            
+            - name: Build do projeto
+              run: mvn clean install -DskipTests
+            
+
