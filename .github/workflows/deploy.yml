@@ -32,7 +32,7 @@ jobs:
               run: mvn clean package -DskipTests
             
             - name: Armazena rartifact
-              uses: actions/upload-artifact@v3
+              uses: actions/upload-artifact@v5
               with:
                 name: myapp-jar
                 path: ./targer/*.jar  
