@@ -27,5 +27,14 @@ jobs:
             
             - name: Rodar os testes
               run: mvn test
+
+            - name: Build do artifact
+              run: mvn clean package -DskipTests
+            
+            - name: Armazena rartifact
+              uses: actions/upload-artifact@v3
+              with:
+                name: myapp-jar
+                path: ./targer/*.jar  
             
 
