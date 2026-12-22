@@ -31,7 +31,7 @@ public class TaskController {
 
     @PostMapping()
     public ResponseEntity<TaskResponse> createTask(@RequestBody CreateTaskRequest req) {
-        Task newTask = createTask.execute(dtoMapper.toCommand(req));
+        Task newTask = createTask.execute(req.title(), req.description(), 1L); // 1L pra testes enquanto não tem o spring security pra puxar o user do contexto
 
         return new ResponseEntity<>(dtoMapper.toResponse(newTask), HttpStatus.CREATED);
     }
