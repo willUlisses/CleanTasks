@@ -1,19 +1,32 @@
 package com.will.CleanTasks.infrastructure.mapper;
 
 import com.will.CleanTasks.core.entities.Task;
+import com.will.CleanTasks.core.entities.User;
 import com.will.CleanTasks.infrastructure.persistence.TaskEntity;
 import org.springframework.stereotype.Component;
 
 @Component
 public class TaskEntityMapper {
 
-    public TaskEntity toEntity(Task task) {
+    public TaskEntity toEntity(Task task, User user) {
         return new TaskEntity(
                 task.id(),
                 task.title(),
                 task.description(),
                 task.isCompleted(),
-                task.createdAt()
+                task.createdAt(),
+                user
+        );
+    }
+
+    public TaskEntity toEntity(Task task) { // TODO: Apagar quando configurar o spring security pra puxar o usuário
+        return new TaskEntity(
+                task.id(),
+                task.title(),
+                task.description(),
+                task.isCompleted(),
+                task.createdAt(),
+                null
         );
     }
 
@@ -23,7 +36,8 @@ public class TaskEntityMapper {
                 entity.getTitle(),
                 entity.getDescription(),
                 entity.isCompleted(),
-                entity.getCreatedAt()
+                entity.getCreatedAt(),
+                entity.getUser().id()
         );
     }
 
