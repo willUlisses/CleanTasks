@@ -2,7 +2,6 @@ package com.will.CleanTasks.infrastructure.gateway;
 
 import com.will.CleanTasks.core.entities.Task;
 import com.will.CleanTasks.core.gateway.TaskGateway;
-import com.will.CleanTasks.core.exceptions.NotFoundException;
 import com.will.CleanTasks.infrastructure.persistence.TaskRepository;
 import com.will.CleanTasks.infrastructure.mapper.TaskEntityMapper;
 import com.will.CleanTasks.infrastructure.persistence.TaskEntity;
