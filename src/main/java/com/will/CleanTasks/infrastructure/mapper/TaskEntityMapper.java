@@ -8,6 +8,12 @@ import org.springframework.stereotype.Component;
 @Component
 public class TaskEntityMapper {
 
+    private final UserEntityMapper userMapper;
+
+    public TaskEntityMapper(UserEntityMapper userMapper) {
+        this.userMapper = userMapper;
+    }
+
     public TaskEntity toEntity(Task task, User user) {
         return new TaskEntity(
                 task.id(),
@@ -15,7 +21,7 @@ public class TaskEntityMapper {
                 task.description(),
                 task.isCompleted(),
                 task.createdAt(),
-                user
+                userMapper.toEntity(user)
         );
     }
 
@@ -37,7 +43,7 @@ public class TaskEntityMapper {
                 entity.getDescription(),
                 entity.isCompleted(),
                 entity.getCreatedAt(),
-                entity.getUser().id()
+                entity.getUser().getId()
         );
     }
 
