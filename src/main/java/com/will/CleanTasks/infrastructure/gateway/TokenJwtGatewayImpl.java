@@ -12,8 +12,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Value;
 
 import java.time.Instant;
-import java.time.LocalDateTime;
-import java.time.ZoneOffset;
+import java.time.temporal.ChronoUnit;
 import java.util.Date;
 
 @Component
@@ -21,18 +20,40 @@ import java.util.Date;
 public class TokenJwtGatewayImpl implements TokenJwtGateway {
 
     @Value("${cleantasks.jwt.secret.key}")
-    private String secretKey;
+    private final String SECRET_KEY;
+
+    private final Date TODAY = Date.from(Instant.now());
 
     @Override
-    public String generateToken(User user) {
+    public String generateAccessToken(User user) {
+        return createToken(user, "access", Instant.now().plus(15, ChronoUnit.MINUTES));
+    }
+
+    @Override
+    public String generateRefreshToken(User user) {
+        return createToken(user, "refresh", Instant.now().plus(5, ChronoUnit.DAYS));
+    }
+
+    @Override
+    public String validateAcessTokenAndExtractSubject(String token) {
+        return validateToken(token, "access");
+    }
+
+    @Override
+    public String validateRefreshTokenAndExtractSubject(String token) {
+        return validateToken(token, "refresh");
+    }
+
+    private String createToken(User user, String tokenType, Instant expiresAt) {
         try {
-            Algorithm algorithm = Algorithm.HMAC256(secretKey);
+            Algorithm algorithm = Algorithm.HMAC256(SECRET_KEY);
 
             return JWT.create()
                     .withSubject(user.id().toString())
-                    .withIssuedAt(Date.from(Instant.now()))
-                    .withIssuer("marcador-api")
-                    .withExpiresAt(generateExpirationDate())
+                    .withClaim("type", tokenType)
+                    .withIssuedAt(TODAY)
+                    .withIssuer("cleantasks-api")
+                    .withExpiresAt(expiresAt)
                     .sign(algorithm);
 
 
@@ -41,23 +62,20 @@ public class TokenJwtGatewayImpl implements TokenJwtGateway {
         }
     }
 
-    @Override
-    public String validateToken(String token) {
+
+    private String validateToken(String token, String expectedType) {
         try {
-            Algorithm algorithm = Algorithm.HMAC256(secretKey);
+            Algorithm algorithm = Algorithm.HMAC256(SECRET_KEY);
 
             return JWT.require(algorithm)
                     .withIssuer("CleanTasks")
+                    .withClaim("type", expectedType)
                     .build()
                     .verify(token)
                     .getSubject();
         } catch (JWTVerificationException exception) {
             throw new JWTVerificationException("Erro ao verificar token JWT: ", exception);
         }
-    }
-
-    private Instant generateExpirationDate() {
-        return LocalDateTime.now().plusDays(5).toInstant(ZoneOffset.of("-03:00"));
     }
 
 }
