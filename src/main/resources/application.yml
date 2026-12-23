@@ -24,3 +24,8 @@ spring:
 
   server:
     port: ${SERVER_PORT}
+
+  cleantasks:
+    jwt:
+      secret:
+        key: ${JWT_SECRET}
