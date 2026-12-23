@@ -4,8 +4,11 @@ import com.will.CleanTasks.core.entities.User;
 
 public interface TokenJwtGateway {
 
-    String generateToken(User user);
-    String validateToken(String token);
+
+    String generateAccessToken(User user);
+    String generateRefreshToken(User user);
+    String validateAcessTokenAndExtractSubject(String token);
+    String validateRefreshTokenAndExtractSubject(String token);
 
 
 }
