@@ -29,3 +29,6 @@ spring:
     jwt:
       secret:
         key: ${JWT_SECRET}
+
+    cors:
+      origins: ${CORS_ORIGIN}
