@@ -1,4 +1,4 @@
-package com.will.CleanTasks.core.usecases;
+package com.will.CleanTasks.core.usecases.Task;
 
 import com.will.CleanTasks.core.entities.Task;
 import com.will.CleanTasks.core.gateway.TaskGateway;
