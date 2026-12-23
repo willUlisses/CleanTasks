@@ -2,14 +2,14 @@ package com.will.CleanTasks.infrastructure.config;
 
 import com.will.CleanTasks.core.gateway.TaskGateway;
 import com.will.CleanTasks.core.gateway.UserGateway;
-import com.will.CleanTasks.core.usecases.FindAllTasksCase;
-import com.will.CleanTasks.core.usecases.FindAllTasksCaseImpl;
-import com.will.CleanTasks.core.usecases.FindByIdCase;
-import com.will.CleanTasks.core.usecases.FindByIdCaseImpl;
+import com.will.CleanTasks.core.usecases.Task.FindAllTasksCase;
+import com.will.CleanTasks.core.usecases.Task.FindAllTasksCaseImpl;
+import com.will.CleanTasks.core.usecases.Task.FindByIdCase;
+import com.will.CleanTasks.core.usecases.Task.FindByIdCaseImpl;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import com.will.CleanTasks.core.usecases.CreateTaskCase;
-import com.will.CleanTasks.core.usecases.CreateTaskCaseImpl;
+import com.will.CleanTasks.core.usecases.Task.CreateTaskCase;
+import com.will.CleanTasks.core.usecases.Task.CreateTaskCaseImpl;
 
 @Configuration
 public class BeanConfiguration {
