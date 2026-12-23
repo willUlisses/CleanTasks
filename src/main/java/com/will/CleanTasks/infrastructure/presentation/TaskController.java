@@ -1,9 +1,9 @@
 package com.will.CleanTasks.infrastructure.presentation;
 
 import com.will.CleanTasks.core.entities.Task;
-import com.will.CleanTasks.core.usecases.CreateTaskCase;
-import com.will.CleanTasks.core.usecases.FindAllTasksCase;
-import com.will.CleanTasks.core.usecases.FindByIdCase;
+import com.will.CleanTasks.core.usecases.Task.CreateTaskCase;
+import com.will.CleanTasks.core.usecases.Task.FindAllTasksCase;
+import com.will.CleanTasks.core.usecases.Task.FindByIdCase;
 import com.will.CleanTasks.infrastructure.dtos.request.CreateTaskRequest;
 import com.will.CleanTasks.infrastructure.dtos.response.TaskResponse;
 import com.will.CleanTasks.infrastructure.mapper.CreateTaskDtoMapper;
