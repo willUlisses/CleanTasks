@@ -15,8 +15,8 @@ import com.will.CleanTasks.core.usecases.Task.CreateTaskCaseImpl;
 public class BeanConfiguration {
 
     @Bean
-    public CreateTaskCase createTaskUseCase(TaskGateway taskGateway, UserGateway userGateway) {
-        return new CreateTaskCaseImpl(taskGateway, userGateway);
+    public CreateTaskCase createTaskUseCase(TaskGateway taskGateway) {
+        return new CreateTaskCaseImpl(taskGateway);
     }
 
     @Bean

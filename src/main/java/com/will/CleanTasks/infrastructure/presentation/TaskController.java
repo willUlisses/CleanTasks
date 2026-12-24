@@ -7,9 +7,12 @@ import com.will.CleanTasks.core.usecases.Task.FindByIdCase;
 import com.will.CleanTasks.infrastructure.dtos.request.CreateTaskRequest;
 import com.will.CleanTasks.infrastructure.dtos.response.TaskResponse;
 import com.will.CleanTasks.infrastructure.mapper.CreateTaskDtoMapper;
+import com.will.CleanTasks.infrastructure.mapper.UserEntityMapper;
+import com.will.CleanTasks.infrastructure.persistence.UserEntity;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -28,10 +31,11 @@ public class TaskController {
     private final FindAllTasksCase findAllTasksCase;
     private final FindByIdCase findByIdCase;
     private final CreateTaskDtoMapper dtoMapper;
+    private final UserEntityMapper userMapper;
 
     @PostMapping()
-    public ResponseEntity<TaskResponse> createTask(@RequestBody CreateTaskRequest req) {
-        Task newTask = createTask.execute(req.title(), req.description(), 1L); // 1L pra testes enquanto não tem o spring security pra puxar o user do contexto
+    public ResponseEntity<TaskResponse> createTask(@RequestBody CreateTaskRequest req, @AuthenticationPrincipal UserEntity user) {
+        Task newTask = createTask.execute(req.title(), req.description(), user.getId());
 
         return new ResponseEntity<>(dtoMapper.toResponse(newTask), HttpStatus.CREATED);
     }
