@@ -16,13 +16,10 @@ import java.time.temporal.ChronoUnit;
 import java.util.Date;
 
 @Component
-@RequiredArgsConstructor
 public class TokenJwtGatewayImpl implements TokenJwtGateway {
 
     @Value("${cleantasks.jwt.secret.key}")
-    private final String SECRET_KEY;
-
-    private final Date TODAY = Date.from(Instant.now());
+    private String SECRET_KEY;
 
     @Override
     public String generateAccessToken(User user) {
@@ -51,7 +48,7 @@ public class TokenJwtGatewayImpl implements TokenJwtGateway {
             return JWT.create()
                     .withSubject(user.id().toString())
                     .withClaim("type", tokenType)
-                    .withIssuedAt(TODAY)
+                    .withIssuedAt(Date.from(Instant.now()))
                     .withIssuer("cleantasks-api")
                     .withExpiresAt(expiresAt)
                     .sign(algorithm);
@@ -68,7 +65,7 @@ public class TokenJwtGatewayImpl implements TokenJwtGateway {
             Algorithm algorithm = Algorithm.HMAC256(SECRET_KEY);
 
             return JWT.require(algorithm)
-                    .withIssuer("CleanTasks")
+                    .withIssuer("cleantasks-api")
                     .withClaim("type", expectedType)
                     .build()
                     .verify(token)
