@@ -8,7 +8,6 @@ import com.auth0.jwt.JWT;
 import com.auth0.jwt.algorithms.Algorithm;
 import com.auth0.jwt.exceptions.JWTCreationException;
 import com.auth0.jwt.exceptions.JWTVerificationException;
-import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Value;
 
 import java.time.Instant;
@@ -18,8 +17,11 @@ import java.util.Date;
 @Component
 public class TokenJwtGatewayImpl implements TokenJwtGateway {
 
-    @Value("${cleantasks.jwt.secret.key}")
-    private String SECRET_KEY;
+    private final String SECRET_KEY;
+
+    public TokenJwtGatewayImpl(@Value("${cleantasks.jwt.secret.key}")  String secretKey) {
+        this.SECRET_KEY = secretKey;
+    }
 
     @Override
     public String generateAccessToken(User user) {
