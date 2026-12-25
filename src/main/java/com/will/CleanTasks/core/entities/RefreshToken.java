@@ -4,7 +4,7 @@ import java.time.Instant;
 import java.util.UUID;
 
 public record RefreshToken(
-        UUID id,
+        Long id,
         String token,
         User user,
         Instant expiresAt,
